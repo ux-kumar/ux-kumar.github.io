@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="me-head.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kumar Ballari — Portfolio</title>
 <meta name="description" content="Kumar Ballari, senior UI/UX designer. Money, insurance and election apps for millions of people in India, designed with care for accessibility.">
 <meta property="og:title" content="Kumar Ballari, senior UI/UX designer">
 <meta property="og:description" content="I design products people trust and love to use.">
+<link rel="icon" href="me-head.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
@@ -366,7 +366,6 @@ ul{list-style:none}
 .intro__ctrl button:hover{background:#e8e8ed}
 .intro__note{padding:0 16px 14px;font-size:13px;color:var(--muted)}
 
-
 /* Responsive */
 @media (max-width:960px){
   .hero__bottom{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -419,6 +418,48 @@ ul{list-style:none}
   .case-view,.intro__scene,.intro__bar i,body{transition:none!important}
 }
 
+
+.ph{display:inline;background:#fff4d6;color:#5c4400;border:1px dashed #c9a227;border-radius:6px;padding:1px 6px;font-size:.92em;font-weight:500;font-style:normal;line-height:1.7}
+.ph b{font-weight:700}
+.fig .ph{font-size:15px;line-height:1.4;display:inline-block}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.mini{background:var(--surface);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.mini h3{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.03em}
+.mini p{color:var(--muted);font-size:16px;line-height:24px}
+.mini__k{font-size:13px;color:var(--faint);font-weight:500}
+.mini__go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.mini__go svg{width:16px;height:16px;transition:transform 400ms var(--ease)}
+.mini--case{text-decoration:none;color:inherit;transition:transform 500ms var(--ease),box-shadow 500ms var(--ease)}
+.mini--case:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.08)}
+.mini--case:hover .mini__go svg{transform:translateX(4px)}
+.mini--case:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.minis__label{margin-top:48px;font-size:14px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.minis--early{margin-top:16px}
+.m--bsi{background:#eef0f3}
+.m--bsi .dash{margin-top:auto;margin-bottom:24px;display:grid;grid-template-columns:1fr 1.4fr;grid-template-rows:auto 1fr;gap:12px;height:56%}
+.dash__k{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dash__k i{height:54px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.dash__map{position:relative;border-radius:16px;background:#dfe3e9}
+.dash__map b{position:absolute;width:14px;height:14px;border-radius:50%;background:#1d1d1f;box-shadow:0 0 0 6px rgba(29,29,31,.12)}
+.dash__rows{display:grid;gap:10px;align-content:start}
+.dash__rows i{height:34px;border-radius:10px;background:#fff}
+.m--bsi .d,.m--hd .d{color:var(--ink-2)}
+.m--hd{background:#f1f4f8}
+.m--hd .flows{margin-top:auto;margin-bottom:24px;display:grid;gap:10px;max-width:360px}
+.m--hd .flows span{background:#fff;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:500;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.m--vr{background:#f5f5f7}
+.m--vr .cls{margin-top:auto;margin-bottom:24px;display:grid;gap:12px;max-width:380px}
+.m--vr .cls span{display:grid;grid-template-columns:22px 1fr;column-gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 18px;font-weight:600;font-size:16px}
+.m--vr .cls small{grid-column:2;font-weight:400;font-size:14px;color:var(--muted)}
+.m--vr i{grid-row:1/3;width:16px;height:16px;background:#1d1d1f}
+.m--vr i.o{background:none;border:2px solid #1d1d1f}
+.m--vr i.ci{background:none;border:2px solid #1d1d1f;border-radius:50%}
+.m--vr .d{color:var(--ink-2)}
+.m--ai{background:#0b0b0c;color:#f5f5f7}
+.m--ai .pipe{margin-top:auto;margin-bottom:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;counter-reset:st}
+.m--ai .pipe span{border:1px solid #2c2c2e;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:500;color:#e5e5ea}
+.m--ai .pipe span::before{counter-increment:st;content:counter(st);display:inline-block;width:22px;color:#8e8e93}
+.m--ai .d{color:#a1a1a6}
 </style>
 </head>
 <body>
@@ -510,9 +551,20 @@ ul{list-style:none}
 
   <section class="sec" id="more-work" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow" data-r>More work</p>
-      <h2 class="h2" data-r>More brands I’ve designed for.</h2>
+      <p class="eyebrow" data-r>More from Robosoft</p>
+      <h2 class="h2" data-r>Other client work.</h2>
+      <div class="minis" id="minisRobo"></div>
       <div class="rows" id="moreRows"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="concepts" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Concepts</p>
+      <h2 class="h2" data-r>Self-initiated work, <span class="soft">and where I started.</span></h2>
+      <div class="minis" id="minisConcept"></div>
+      <p class="minis__label" data-r>Before Robosoft</p>
+      <div class="minis minis--early" id="minisEarly"></div>
     </div>
   </section>
 
@@ -605,108 +657,162 @@ ul{list-style:none}
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
 const T=()=>'';
+const P=()=>'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 
 /* Case studies */
 const CASES=[
- {id:'uti',col:0,company:'UTI Mutual Fund',year:'',read:'6 min',
-  card:'Making mutual fund investing feel simple across one product family',
-  caption:'Investor app and web, distributor platforms and internal portals, designed as one system.',
-  metric:'2.04M Android downloads',
-  figure:`<div class="glass"><div class="glass__k">Live investor app, store figures, June 2026</div><div class="glass__v">2.04M</div><div class="glass__row"><div><b>4.5</b>Android rating</div><div><b>193K</b>monthly users</div><div><b>181K</b>iOS downloads</div></div></div>`,
-  title:'Making mutual fund investing feel simple across one product family',
-  lede:'UTI is one of India’s oldest fund houses. I lead design for its whole digital ecosystem: the app and website investors use, the platforms distributors use for their clients, and the portals UTI’s own teams work in.',
-  summary:[['Result','A live investor app with 2.04M Android downloads and a 4.5 rating'],['Role','Design lead, Robosoft'],['Platform','Android, iOS, web and internal portals'],['Status','Live, ongoing'],['See it live','<a href="https://www.utimf.com" target="_blank" rel="noopener noreferrer">utimf.com</a> · <a href="https://apps.apple.com/app/id1077281815" target="_blank" rel="noopener noreferrer">iOS app</a>']],
-  context:['One product family serves three kinds of user. Investors buy and track funds themselves (B2C). Distributors manage money for many clients (B2B). And some journeys start with a distributor and finish with the investor (B2B2C).','Every screen has to work for a first-time SIP investor and for a distributor handling hundreds of folios.'],
+ {id:'tot',company:'The Original Tour',read:'6 min',
+  card:'Booking, live bus tracking and accessibility for London’s sightseeing tours',
+  title:'Designing booking, tracking and access for London’s sightseeing tours',
+  lede:'The Original Tour runs hop-on hop-off bus tours in London. I worked on its website releases and its new native app, built the app design system, and audited the site against WCAG 2.1 AA.',
+  summary:[['Result',''],['Role','Senior UI/UX designer, Robosoft'],['Year','2026'],['Platform','Website, mobile web, iOS and Android app'],['Status','Website live'],['App status',''],['See it live','<a href="https://www.theoriginaltour.com/" target="_blank" rel="noopener noreferrer">theoriginaltour.com</a>']],
+  context:['Tourists book on a phone, often in a hurry and often in a second language. Some are older visitors or people with disabilities, who most need to plan ahead.','The work ran across three website releases (1B, 1C and 1D) and a native app with booking, find and manage booking, and live bus tracking.'],
+  problem:'Visitors needed to book, change a booking and find their bus without help, and the site failed WCAG 2.1 AA in many places. Fixing pages one by one would never stay fixed.',
+  constraints:['A live site with existing brand colours.','Fixes had to live in the design system, so new pages stay compliant.','Signed-off releases for web and mobile web, built and tested against the designs.'],
+  decisions:[
+   ['Fix tokens, not pages','I changed the colour tokens themselves, so every component using them passes at once. The new info blue reaches 7.5:1 on white, up from 3.2:1.','Some brand colours look slightly deeper.'],
+   ['Design the unhappy path as screens','I designed 90 empty and error states (56 in release 1B, 34 in 1C) plus offline, session expired and location denied, instead of leaving them to developers.','More screens to design and maintain.'],
+   ['Show options, let the client choose','For the booking stepper I put three date options side by side (date tab first, date on a sticky bar, accordions), so the choice was made on evidence, not taste.','Extra design time before sign-off.'],
+   ['One app design system from day one','A 60-variant button set, 45 native components and four documentation boards, so the app grows without drifting.','Slower first screens.']],
+  work:'audit',
+  shots:[['tot-web.webp','The Original Tour Plan Your Visit page with Accessibility and FAQ entry cards','The live Plan Your Visit page. '+''],['tot-mobile.webp','The Original Tour site on a phone','The live site on mobile']],
+  impact:{figs:[['74','WCAG 2.1 AA issues found, 12 critical'],['7.5:1','contrast for the new info blue, up from 3.2:1'],['90','empty and error states designed'],['','result after launch']],src:'Contrast ratios worked out from the token colours on white. Counts from the design files.'}},
+
+ {id:'uti',company:'UTI Mutual Fund',read:'6 min',
+  card:'Making mutual fund investing feel simple for investors and distributors',
+  title:'Making mutual fund investing feel simple for investors and distributors',
+  lede:'UTI is one of India’s oldest fund houses. I design across its investor and distributor websites: the Quick Invest revamp, Instant Redemption for distributors, the CLASSIF launch pages, and the UTI design system behind them.',
+  summary:[['Result',''],['Role','Senior UI/UX designer, Robosoft, web lead'],['Mobile apps',''],['Year','2025 to now'],['Platform','Investor and distributor web, mobile web, public site'],['Status','Live, ongoing'],['See it live','<a href="https://www.utimf.com" target="_blank" rel="noopener noreferrer">utimf.com</a>']],
+  context:['One product family serves three kinds of user. Investors buy and track funds themselves, distributors manage money for many clients, and some journeys start with a distributor and finish with the investor.','Every screen has to work for a first-time SIP investor and for a distributor handling hundreds of folios.'],
   problem:'',
-  constraints:['Mutual fund journeys follow SEBI rules on disclosures, risk labels and KYC, so wording and order are not free to change.','Legacy back-end systems set limits on what each screen can show and when.','Three audiences with very different goals share one brand and one set of components.','The live product had accessibility gaps that had to be fixed without stopping feature work.'],
-  decisions:[['One design foundation for every surface','I pushed for shared components and patterns across the investor, distributor and internal products, so a change ships everywhere at once.','Each team loses some freedom to design its own way.'],['Accessibility as a tracked backlog, not a one-off audit','We logged 107 WCAG issues in one tracker and fixed them alongside feature work with developers.','Some feature time went to fixes instead.'],['New products inside the same system','Launches such as the specialised investment fund (SIF) work were designed in the existing system rather than as one-off flows.','Less room for a launch to look different.']],
-  work:'Investor app and website, distributor platforms, internal portals, and the shared design system under them. Here are the live investor website and app as they look today.',
-  shots:[['uti-web.webp','UTI Mutual Fund website home page','The investor website, utimf.com'],['uti-app.webp','Four UTI Mutual Fund app screens: sign in, transactions, transact menu and register','The investor app, from its App Store listing']],
-  impact:{figs:[['2.04M','Android downloads'],['4.5','Android store rating'],['193K','monthly average users'],['107','accessibility issues logged and worked through']],src:'App figures are the live store numbers as of June 2026. They show the product’s reach, not my effect alone. '+''},
-  reflection:'',
-  nda:''},
- {id:'hdfc',col:1,company:'HDFC Life',year:'',read:'5 min',
+  constraints:['Mutual fund journeys follow SEBI rules on disclosures, risk labels and KYC, so wording and order are not free to change.','The live site is the benchmark: Montserrat only, nothing below 14 px, and no new elements the client hasn’t approved.','Accessibility gaps had to be fixed without stopping feature work.'],
+  decisions:[
+   ['Map every rule to a screen','Quick Invest covers SIP and lumpsum, new folios for NRI, minor and secondary applicants, and cases like no eligible folio or KYC not validated. I designed 115 edge-case frames so developers never had to guess.','A much bigger board: 125 final screens.'],
+   ['One OTP instead of two','The revamp moves to a single OTP step where the old journey asked twice. '+'',''],
+   ['Accessibility as a tracked backlog','We logged 107 issues in one tracker and fixed them alongside feature work with developers.','Some feature time went to fixes instead.'],
+   ['One design system for web, mobile web and app','I own the UTI Design System page: foundations, components, rules and reference screens, so new launches like CLASSIF are built in the same system.','Less room for a launch to look different.']],
+  work:'The Quick Invest revamp (125 final screens and 115 edge-case frames), Instant Redemption for distributors, the CLASSIF launch pages, and the UTI Design System page. '+'',
+  shots:[['uti-web.webp','UTI Mutual Fund website home page','The live investor website, utimf.com']],
+  impact:{figs:[['125','final Quick Invest screens'],['115','edge cases designed as screens'],['107','accessibility issues logged and worked through'],['','result after launch']],src:'Counts from the design files.'}},
+ {id:'gblack',company:'G Black',read:'6 min',
+  card:'Designing one luxury ride across four connected products',
+  title:'Designing one luxury ride across four connected products',
+  lede:'G Black is a luxury chauffeur service. The platform has four connected products: the guest app, the chauffeur app, the partner portal and the admin portal, all in one black and gold brand system.',
+  summary:[['Scope','1,025 screens across 4 products'],['Role','Senior UI/UX designer, Robosoft'],['My screens',''],['Year','2025 to 2026'],['Platform','iOS and Android apps, web portals'],['Status','Pre-launch'],['Launch','']],
+  context:['A premium ride only feels premium if every side of it works: the guest booking, the chauffeur on the road, the partner managing a fleet, and the operations team watching it all.'],
+  problem:'',
+  constraints:['A 322-page functional spec set the rules every screen had to follow.','Four audiences, four products, one brand.','Launch timing set the pace of design.'],
+  decisions:[
+   ['Design tokens first','A black and gold token system keeps all four products consistent as they grow.','Slower first screens.'],
+   ['Keep the client loop visible','A feedback page tracks every client comment as done or open, so nothing gets lost between rounds.','Extra admin each round.'],
+   ['Explore with AI, decide in the design file','About 100 Figma Make explorations and a React build of the admin portal tested ideas quickly before the final screens. '+'','Extra review to keep AI output on brand.']],
+  work:'Admin portal (369 screens), guest app (279), partner portal (236) and chauffeur app (141). '+'',
+  impact:{figs:[['1,025','screens designed'],['4','connected products'],['322','pages of functional spec covered'],['','result after launch']],src:'Counts from the design files.'}},
+ {id:'bsi',company:'BSI',read:'5 min',
+  card:'A supply chain risk platform for the British Standards Institution',
+  title:'Designing a supply chain risk platform for the British Standards Institution',
+  lede:'BSI SCREEN helps companies see and manage risk across their supply chains. The work started with an audit of three existing BSI products and their design system, then grew into a platform of about 100 pages.',
+  summary:[['Result',''],['Role',''],['Year','2024'],['Platform','Web and PWA'],['Client','BSI, through Robosoft']],
+  context:['Enterprise risk teams track suppliers, incidents and audits across many countries. The same platform serves BSI’s own admins, corporate members and business partners.'],
+  problem:'',
+  constraints:['Three user types with different jobs share one system.','An existing family of BSI products and a design system to build on.','Client data that cannot be shown publicly.'],
+  decisions:[
+   ['Audit before redesign','We rated three existing products (Screen, Artemis and Portal) against design principles and mapped their common elements before designing anything new.','Time spent before the first new screen.'],
+   ['One system for three user types','Admins, corporate members and business partners share components and patterns, with different views of the same data.',''],
+   ['AI in the incidents view','','']],
+  work:'Dashboards with drill-downs, a supply chain map, incidents, audits from setup to completion, corrective actions, risk tools, reports and a mobile PWA. '+'',
+  impact:{figs:[['~100','pages in the platform'],['3','products audited first'],['3','user types in one system'],['','outcome']],src:'Counts from the design files.'}},
+
+ {id:'hdfc',company:'HDFC Life',read:'5 min',
   card:'Helping policyholders finish insurance tasks without getting stuck',
-  caption:'A full revamp of the HDFC Life insurance app.',
-  metric:'About 25% better task success',
-  figure:`<div class="glass glass--light"><div class="glass__k">After the revamp</div><div class="glass__v">~25%</div><div class="glass__row"><div><b>higher</b>task success</div><div><b>~30%</b>faster design-to-dev handoff</div></div></div>`,
   title:'Helping policyholders finish insurance tasks without getting stuck',
-  lede:'HDFC Life is one of India’s largest life insurers. I worked on the revamp of its mobile app, where people check policies, pay premiums and get help.',
-  summary:[['Result','Task success up about 25%, design-to-dev handoff about 30% faster'],['Role','Senior UI/UX designer, Robosoft'],['Platform','Mobile app'],['Status','Live'],['See it live','<a href="https://www.hdfclife.com" target="_blank" rel="noopener noreferrer">hdfclife.com</a> · <a href="https://apps.apple.com/in/app/hdfc-life-insurance-app/id900441427" target="_blank" rel="noopener noreferrer">iOS app</a>']],
+  lede:'HDFC Life is one of India’s largest life insurers. I worked on the revamp of its mobile app, where people check policies, pay premiums, claim and get help.',
+  summary:[['Result','Task success up about 25%, handoff about 30% faster'],['Measured by',''],['Role','UI/UX designer, Robosoft'],['Year','2023'],['Platform','Mobile app'],['Status','Live'],['See it live','<a href="https://www.hdfclife.com" target="_blank" rel="noopener noreferrer">hdfclife.com</a>']],
   context:['Insurance is a product people touch rarely and under stress: a premium due, a claim, a change in the family. Each visit has to work the first time.'],
   problem:'',
   constraints:['Insurance journeys follow IRDAI rules on disclosures and consent.','The app sits on existing policy systems that could not be rebuilt.','Developers needed specs they could build from quickly.'],
-  decisions:[['Design around the few tasks people come for','The revamp put the most common policy tasks first instead of mirroring the company’s product structure.','Less space for promotions on the home screen.'],['Components and specs built for handoff','We set up reusable components with clear specs, which cut handoff time by about 30%.','More upfront work before the first screens.']],
-  work:'',
-  shots:[['hdfc-app.webp','Four HDFC Life app screens: fingerprint sign in, policy overview, fund performance and a term plan','The live HDFC Life app, from its App Store listing'],['hdfc-web.webp','HDFC Life website home page','The HDFC Life website, for context']],
-  impact:{figs:[['~25%','higher task success'],['~30%','less design-to-dev handoff time']],src:'Figures from my resume. '+''},
-  reflection:'',
-  nda:''},
- {id:'dekoder',col:0,company:'Dekoder',year:'',read:'5 min',
+  decisions:[
+   ['Design around the few tasks people come for','The home screen puts paying a premium, checking a policy and claiming first, instead of mirroring the company’s product structure.','Less space for promotions on the home screen.'],
+   ['Wireframe wide before going visual','134 wireframes explored the flows before two sprints of final screens, so the structure was agreed before the polish.','More upfront work before the first finished screens.'],
+   ['Faster sign-in for an app opened a few times a year','Onboarding uses an MPIN and biometric sign-in. '+'',''],
+   ['Components and specs built for handoff','Reusable components with clear specs helped developers build faster.','']],
+  work:'134 wireframes and two sprints of final screens: onboarding with MPIN and biometric sign-in, home, quick pay, claims, product detail, an application tracker and Insurance Shield. '+'',
+  impact:{figs:[['~25%','higher task success'],['~30%','faster design-to-dev handoff'],['134','wireframes before the finals']],src:'The two percentages come from my resume. '+''}},
+
+ {id:'vera',company:'VERA',read:'7 min',
+  card:'How much should an AI be allowed to do with your money?',
+  title:'VERA: designing an AI that helps people make money decisions',
+  lede:'VERA is a self-initiated concept. It reads a person’s accounts through India’s Account Aggregator consent system, spots a decision worth making, like idle cash or a goal falling behind, and helps them decide. About 100 screens are designed. It has not been tested with users yet.',
+  summary:[['Type','Self-initiated concept'],['Year','2026'],['Platform','Mobile app, with 3 desktop screens'],['Status','Designed, not yet tested with users'],['Test result','']],
+  context:['Two failure modes pull in opposite directions. People drop an algorithm after seeing it make one mistake (algorithm aversion). And people who know advice came from an AI often follow it even when it conflicts with their own judgment (overreliance). Most AI products fix the first and make the second worse.','Since February 2025, SEBI makes any regulated firm using AI solely responsible for the tool’s output. A fully autonomous AI adviser is not an option.'],
+  problem:'How might we make approving an AI money recommendation require real understanding, without slowing down the person who just wants it handled?',
+  constraints:['SEBI rules: the firm is responsible for AI output, and advice needs a registered adviser.','No chat, no streaks, no confetti: this is advice, not entertainment.','Every pattern must work with a screen reader and in greyscale.'],
+  decisions:[
+   ['Three decision classes, not an autonomy slider','Every decision is mechanical (VERA acts, then reports), advisory (a named adviser reviews, the user approves) or life (VERA brings in a human). A global slider ignores that a ₹2,000 sweep and a strategy change carry different stakes.','A simpler settings page.'],
+   ['A grounding meter instead of a confidence score','VERA never shows “87% confident”. It says how much of the user’s data it used and lists what would change its advice, so the user can watch for it.','A single number that is easy to scan.'],
+   ['Approval that needs understanding','The approve button completes only as each change is marked understood. A checkbox or a countdown tests patience, not understanding.','Some conversion, on purpose.'],
+   ['Documents, not chat','Recommendations are records with a named reviewer and a time, not messages that scroll away.','The familiar chatbot look.'],
+   ['Design the error as carefully as the success','Retraction, stale data, conflicting figures and “I can’t responsibly recommend here” each have their own screen.','More screens before the hero flow felt finished.']],
+  work:'Nine flows cover the full loop, from connecting accounts to recovering from a bad call: 93 screens and states, plus 11 boards for components, accessibility and art direction. '+'',
+  impact:{figs:[['9','flows designed end to end'],['93','screens and states'],['7','failure states with their own screen'],['','people out of 5 who understood what approving does']],src:'VERA is a concept, so it has no business results. The test is the next step.'}},
+
+ {id:'ai',company:'How I design with AI',read:'5 min',
+  card:'From prompt to signed-off screen, with my judgment in between',
+  title:'How I design with AI on real client work',
+  lede:'AI is part of how I deliver client work. About 120 Figma Make files from February to September 2026 show me prototyping with AI on three live client programmes, and I build my own tools when a task repeats.',
+  summary:[['Tools','Figma Make, Claude, Claude Code, Figma’s agent, MCP'],['Year','2026'],['Used on','The Original Tour, UTI Mutual Fund and G Black'],['Result','']],
+  context:['Most designers try AI on side projects. I use it inside delivery: prototyping, turning requirement documents into first screens, running audits and checking the build against the designs.','AI speeds up the making. Which idea ships, and why, is still my call.'],
+  problem:'AI output is fast but often wrong in small ways: the wrong component, an inaccessible colour, a missing state. The question is how to keep the speed without shipping its mistakes.',
+  constraints:['Client brands and design systems must stay intact.','Work has to pass sign-off and developer handoff like any other screen.'],
+  decisions:[
+   ['Prototype in Make, finish in the design file','I explore flows quickly in Figma Make, then rebuild the chosen direction properly in the client’s design system.','Some work is done twice.'],
+   ['Requirement documents to first screens, then refine by hand','Claude drafted UTI Instant Redemption and 15 Quick Invest desktop screens from the requirement documents, and I refined them.',''],
+   ['Scripts check, AI reviews only what changed','For The Original Tour, a script compares the build with Figma first, and AI reviews only the regions that differ, so results are repeatable.','More setup before the first QC round.'],
+   ['Build a tool when a task repeats','Shark pastes web pages into Figma as editable layers, and Token Doctor checks tokens and accessibility inside Figma.','']],
+  work:'An HTML prototype built from about 100 app screens in one session, a WCAG audit with token fixes, and a design QC pipeline. '+''+' '+'',
+  impact:{figs:[['~120','Figma Make files on client work'],['~100','screens turned into a clickable prototype in one session'],['2','tools built: Shark and Token Doctor'],['','time saved per release']],src:'Counts from my Figma files.'}},
+
+ {id:'dekoder',company:'Dekoder',read:'5 min',
   card:'Making election data readable for anyone with a phone',
-  caption:'An AI-powered election analytics app and website for Prannoy Roy’s venture.',
-  metric:'60,000 users in 30 days',
-  figure:`<div class="glass"><div class="glass__k">After launch</div><div class="glass__v">60,000</div><div class="glass__row"><div><b>30 days</b>to reach them</div><div><b>App + web</b>platforms</div></div></div>`,
   title:'Making election data readable for anyone with a phone',
-  lede:'Dekoder is an AI-powered election analytics platform from Prannoy Roy’s venture. I designed its app and website, which reached 60,000 users within 30 days.',
-  summary:[['Result','60,000 users in 30 days, 30% retention, 4.2/5 app rating'],['Role','UI designer, Robosoft'],['Platform','Mobile app and website'],['Status','Launched and live'],['See it live','<a href="https://apps.apple.com/in/app/dekoder/id6472151061" target="_blank" rel="noopener noreferrer">iOS app</a>']],
+  lede:'Dekoder is an election news and analytics platform from Prannoy Roy’s venture. The work covered its app, its website and hundreds of data views.',
+  summary:[['Result','60,000 users in 30 days, 30% retention, 4.2 app rating'],['Source',''],['Role','UI designer, Robosoft'],['My screens',''],['Year','2024'],['Platform','Mobile app and website'],['Status','Launched']],
   context:['Election data is dense, fast-moving and easy to misread. People want to know what is happening and why, in a few seconds, often on a phone.'],
   problem:'',
   constraints:['The election calendar fixed the launch date.','Data changes quickly, so every view had to handle live updates.','AI-made analysis had to be clear about what it is, so readers could trust it.'],
-  decisions:[['Answer first, data second','','Less room for raw tables up front.'],['Mobile as the main surface','','Desktop layouts came second.']],
-  work:'',
-  impact:{figs:[['60,000','users within 30 days'],['30%','retention'],['4.2/5','app store rating']],src:'Figures from my resume and Robosoft profile.'},
-  reflection:'',
-  nda:''},
- {id:'gblack',col:1,company:'G Black',year:'2026',read:'6 min',
-  card:'Designing one luxury ride across four connected apps',
-  caption:'Guest, chauffeur, partner and admin products for a premium cab service.',
-  metric:'1,025 screens, 4 surfaces',
-  figure:`<div class="glass"><div class="glass__k">Screens per surface</div><div class="bars">${[['Admin',369],['Guest app',279],['Partner portal',236],['Chauffeur app',141]].map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/369*100}%"></i><span>${v}</span></div>`).join('')}</div></div>`,
-  title:'Designing one luxury ride across four connected apps',
-  lede:'G Black is a luxury chauffeur service for high-net-worth customers. I designed the whole platform: the guest app, the chauffeur app, the partner portal and the admin console.',
-  summary:[['Scope','1,025 screens across 4 surfaces'],['Role','Senior UI/UX designer, Robosoft'],['Platform','iOS and Android apps, web portals'],['Status','Pre-launch']],
-  context:['A premium ride only feels premium if every side of it works: the guest booking, the chauffeur on the road, the partner managing a fleet, and the operations team watching it all.'],
-  problem:'',
-  constraints:['A 322-page functional spec defined the rules every screen had to follow.','Four audiences, four products, one brand.','Launch timing set the pace of design.'],
-  decisions:[['Design tokens first','We set up shared design tokens so all four products stay consistent as they grow.','Slower first screens.'],['AI to move faster','','Extra review to keep AI output on-brand.']],
-  work:'Guest app (279 screens), chauffeur app (141), partner portal (236) and admin console (369). '+'',
-  impact:{figs:[['1,025','screens designed'],['4','connected products'],['322','pages of functional spec covered']],src:'Counts from the design files. '+''},
-  reflection:'',
-  nda:''},
- {id:'tot',col:-1,company:'The Original Tour',year:'',read:'5 min',
-  card:'Finding and fixing what blocked disabled visitors',
-  title:'Finding and fixing what blocked disabled visitors on a London tour site',
-  lede:'The Original Tour runs sightseeing tours in London. I audited its website against WCAG 2.1 AA, fixed the issues at the design-token level, and built an app design system.',
-  summary:[['Result','74 issues found, with fixes made in the design tokens'],['Role','Senior UI/UX designer, Robosoft'],['Platform','Website and app'],['Status','Live'],['See it live','<a href="https://www.theoriginaltour.com/" target="_blank" rel="noopener noreferrer">theoriginaltour.com</a>']],
-  context:['Tourists include older visitors and people with disabilities. A tour site that fails a screen reader or low vision loses exactly the visitors who most need to plan ahead.'],
-  problem:'Colours, focus states and labels across the site failed WCAG 2.1 AA in many places, and fixing them page by page would never stay fixed.',
-  constraints:['A live site with existing brand colours.','Fixes had to work in the design system, so new pages stay compliant.'],
-  decisions:[['Fix tokens, not pages','I changed the colour tokens themselves, so every component using them passes at once.','Some brand colours look slightly deeper.'],['Rank issues by severity','The 74 issues were split into critical, major and moderate so the team fixed what blocked people first.','Moderate issues waited.']],
-  work:'audit',
-  impact:{figs:[['74','WCAG 2.1 AA issues found'],['12','critical issues, top of the fix list'],['7.5:1','contrast for the new info blue on white, up from 3.2:1']],src:'Contrast ratios worked out from the token colours on a white background.'},
-  reflection:'',
-  nda:''}
+  decisions:[
+   ['Answer first, data second','Each view leads with a plain-language takeaway, with the chart underneath. '+'','Less room for raw tables up front.'],
+   ['One chart language for app and web','Winner maps, turnout and party performance share one visual system across about 400 data views.','']],
+  work:'158 app wireframes, 108 final app screens and about 400 data visualisation frames: winner map, turnout, party performance and results by state. '+'',
+  impact:{figs:[['60,000','users within 30 days'],['30%','retention'],['4.2','app store rating'],['~400','data views designed']],src:'User figures come from my resume and Robosoft profile. '+''}}
 ];
+CASES.forEach(c=>{const f=v=>String(v).replace(/<[^>]*>/g,'').trim().length>0;c.summary=c.summary.filter(r=>f(r[1]));c.impact.figs=c.impact.figs.filter(r=>f(r[0]));c.decisions=c.decisions.filter(d=>f(d[1]));});
 
 
 /* Listing order and card details */
-const ORDER=['uti','hdfc','dekoder','gblack','tot'];
+const ORDER=['tot','uti','dekoder','hdfc','gblack'];
+const ALLC=[...ORDER,'bsi','ai','vera'];
 const META={
- uti:{tags:['Fintech','App and web','Live'],live:['https://www.utimf.com','Visit utimf.com']},
+ tot:{tags:['Tourism','App and web','Accessibility'],live:['https://www.theoriginaltour.com/','Visit theoriginaltour.com']},
+ uti:{tags:['Fintech','Investor and distributor web','Live'],live:['https://www.utimf.com','Visit utimf.com']},
+ gblack:{tags:['Mobility','Four connected products','Pre-launch'],live:null},
+ bsi:{tags:['Enterprise','Supply chain risk','Web platform'],live:null},
  hdfc:{tags:['Insurance','Mobile app','Live'],live:['https://www.hdfclife.com','Visit hdfclife.com']},
- dekoder:{tags:['Media and AI','App and web','Live'],live:['https://apps.apple.com/in/app/dekoder/id6472151061','See it on the App Store']},
- gblack:{tags:['Mobility','Four connected apps','2026'],live:null},
- tot:{tags:['Tourism','Accessibility','Live'],live:['https://www.theoriginaltour.com/','Visit theoriginaltour.com']}
+ vera:{tags:['AI product','Fintech','Concept'],live:null},
+ ai:{tags:['AI workflow','Figma Make','Claude'],live:null},
+ dekoder:{tags:['Media','Data visualisation','App and web'],live:['https://apps.apple.com/in/app/dekoder/id6472151061','See it on the App Store']}
 };
 const MEDIA=id=>({
+ tot:`<div class="m m--shot" style="background:#eaf0fb"><img src="tot-web.webp" alt="The Original Tour Plan Your Visit page with Accessibility and FAQ entry cards" loading="lazy"></div>`,
  uti:`<div class="m m--shot" style="background:#eef2f8"><img src="uti-web.webp" alt="UTI Mutual Fund website home page with the fund explorer" loading="lazy"></div>`,
- hdfc:`<div class="m m--fit" style="background:#f0f3f7"><img src="hdfc-app.webp" alt="HDFC Life app screens: sign in, policies, fund performance and a term plan" loading="lazy"></div>`,
- dekoder:`<div class="m m--type m--dk"><span class="w">Dekoder</span><div class="bars" aria-hidden="true"><i style="height:46%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:94%"></i><i style="height:38%"></i><i style="height:66%"></i></div><span class="d">AI-powered election analytics, made readable on a phone.</span></div>`,
- gblack:`<div class="m m--type m--gb"><span class="w">G Black</span><div class="surf" aria-hidden="true"><span>Guest app</span><span>Chauffeur app</span><span>Partner portal</span><span>Admin</span></div><span class="d">A premium cab service, designed as one connected ride.</span></div>`,
- tot:`<div class="m m--shot" style="background:#eaf0fb"><img src="tot-web.webp" alt="The Original Tour Plan Your Visit page with Accessibility and FAQ entry cards" loading="lazy"></div>`
+ gblack:`<div class="m m--type m--gb"><span class="w">G Black</span><div class="surf" aria-hidden="true"><span>Guest app</span><span>Chauffeur app</span><span>Partner portal</span><span>Admin portal</span></div><span class="d">A luxury chauffeur service, designed as one connected ride.</span></div>`,
+ bsi:`<div class="m m--type m--bsi"><span class="w">BSI</span><div class="dash" aria-hidden="true"><div class="dash__k"><i></i><i></i><i></i></div><div class="dash__map"><b style="left:18%;top:40%"></b><b style="left:46%;top:28%"></b><b style="left:70%;top:58%"></b><b style="left:34%;top:70%"></b></div><div class="dash__rows"><i></i><i></i><i></i></div></div><span class="d">Suppliers, incidents and audits in one view.</span></div>`,
+ hdfc:`<div class="m m--type m--hd"><span class="w">HDFC Life</span><div class="flows" aria-hidden="true"><span>MPIN and biometric sign-in</span><span>Pay a premium</span><span>Claims</span><span>Insurance Shield</span></div><span class="d">An insurance app built around the few tasks people come for.</span></div>`,
+ vera:`<div class="m m--type m--vr"><span class="w">VERA</span><div class="cls" aria-hidden="true"><span><i class="sq"></i>Mechanical<small>VERA acts, then reports</small></span><span><i class="sq o"></i>Advisory<small>An adviser reviews, you approve</small></span><span><i class="ci"></i>Life<small>VERA brings in a human</small></span></div><span class="d">Autonomy belongs to the decision, not to a settings page.</span></div>`,
+ ai:`<div class="m m--type m--ai"><span class="w">AI</span><div class="pipe" aria-hidden="true"><span>Prompt</span><span>AI draft</span><span>My edits</span><span>Signed off</span></div><span class="d">Fast making, with my judgment in between.</span></div>`,
+ dekoder:`<div class="m m--type m--dk"><span class="w">Dekoder</span><div class="bars" aria-hidden="true"><i style="height:46%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:94%"></i><i style="height:38%"></i><i style="height:66%"></i></div><span class="d">Election results and trends, made readable on a phone.</span></div>`
 }[id]||'');
 
 /* Hero avatar */
@@ -746,6 +852,11 @@ const MORE=[
  ['BSI','Website revamp and the BSI design system','Design system'],
  ['Fintech and insurance','Prudential (US), Kotak Mutual Fund, Axis Bank and PGIM India','Client work']
 ];
+const MINI=id=>`<a class="mini mini--case" href="#${id}" data-r><span class="mini__k">${META[id].tags.join(' · ')}</span><h3>${CASES.find(x=>x.id===id).company}</h3><p>${CASES.find(x=>x.id===id).card}</p><span class="mini__go">Read the story ${arrow}</span></a>`;
+const MINI2=([t,c,k])=>`<div class="mini" data-r><span class="mini__k">${k}</span><h3>${t}</h3><p>${c}</p></div>`;
+$('minisRobo').innerHTML=['bsi','ai'].map(MINI).join('')+MINI2(['Event Horizon','A car display concept for Robosoft’s software-defined vehicle hackathon, on a 5760 by 1080 screen','Automotive · Hackathon · 2026']);
+$('minisConcept').innerHTML=MINI('vera');
+$('minisEarly').innerHTML=[['Orowealth','Bonds, portfolio analysis from investors’ CAS statements, and a dashboard redesign','Fintech · 2021'],['MedSign','A doctor app, from registration to consultations, prescriptions and invoices','Health · 2021 to 2022']].map(MINI2).join('');
 $('moreRows').innerHTML=MORE.map(([t,c,k])=>`<div class="row" data-r><h3>${t}</h3><p>${c}</p><span>${k}</span></div>`).join('');
 
 /* Behance */
@@ -770,7 +881,7 @@ $('beStrip').innerHTML=BE.map(([t,c,h,img,a,v])=>`<a class="shot-card" href="${h
 const JOBS=[['Robosoft Technologies','Senior UI/UX Designer','Sep 2022 — now'],['Gloify','UI/UX Designer','Jul 2021 — Aug 2022'],['Helpworx Technology','UI/UX Designer','Apr — Jul 2021']];
 $('jobs').innerHTML=JOBS.map(([c,r,d])=>`<div class="job" data-r><b>${c}</b><span>${r}</span><time>${d}</time></div>`).join('');
 
-/* Certifications */
+/* Certifications, from Kumar's LinkedIn profile */
 const CERTS=[
  ['Claude Academy: Introduction to Claude Cowork','Anthropic','Dec 2026'],
  ['Claude Academy: Claude 101','Anthropic','Dec 2026'],
@@ -785,7 +896,9 @@ const CERTS=[
 ];
 $('certs').innerHTML=CERTS.map(([n,i,d])=>`<div class="cert" data-r><div><b>${n}</b><small>${i}</small></div><time>${d}</time></div>`).join('');
 
-/* LinkedIn post embed links */
+/* Latest on LinkedIn.
+   To add a post: on LinkedIn, open the post's menu, choose "Embed this post",
+   and copy the address inside src="...". Paste it as a new line below. */
 const LI_POSTS=[
  // 'https://www.linkedin.com/embed/feed/update/urn:li:share:0000000000000000000',
 ];
@@ -810,7 +923,7 @@ function audit(){
    <p class="contrast-demo__read" aria-live="polite" id="swr"><b>3.2:1</b> on white. Fails the 4.5:1 AA minimum for text.</p></div>`;
 }
 function openCase(id){
- const i=ORDER.indexOf(id);if(i<0)return;const c=CASES.find(x=>x.id===id),n=CASES.find(x=>x.id===ORDER[(i+1)%ORDER.length]);
+ const i=ALLC.indexOf(id);if(i<0)return;const c=CASES.find(x=>x.id===id),n=CASES.find(x=>x.id===ALLC[(i+1)%ALLC.length]);
  lastFocus=lastFocus||document.activeElement;
  $('cvBarName').textContent=c.company;
  const hero=MEDIA(c.id);
@@ -856,7 +969,7 @@ addEventListener('hashchange',route);
 $('cvClose').addEventListener('click',()=>{history.pushState('',document.title,location.pathname+location.search+'#work');closeCase();$('work').scrollIntoView();});
 view.addEventListener('scroll',()=>{const m=view.scrollHeight-view.clientHeight;$('cvProgress').style.transform=`scaleX(${m>0?view.scrollTop/m:0})`},{passive:true});
 
-/* Close, keys, copy */
+/* Close, keys, review, copy */
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(view.classList.contains('is-open'))$('cvClose').click();});
 $('copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('kumarballari4@gmail.com');b.textContent='Copied'}catch(_){b.textContent='kumarballari4@gmail.com'}setTimeout(()=>b.textContent='Copy email',2400)});
 $('heroIntro').addEventListener('click',()=>$('introFab').click());
