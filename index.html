@@ -460,6 +460,80 @@ ul{list-style:none}
 .m--ai .pipe span{border:1px solid #2c2c2e;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:500;color:#e5e5ea}
 .m--ai .pipe span::before{counter-increment:st;content:counter(st);display:inline-block;width:22px;color:#8e8e93}
 .m--ai .d{color:#a1a1a6}
+
+/* 3D orbit hero */
+.orb{padding:104px 0 40px;justify-content:space-between;background-image:none;background:radial-gradient(120% 80% at 50% 62%,#fff 0,var(--bg) 55%,#f1f1f4 100%)}
+.orb__hint{font-size:14px;color:var(--faint);font-weight:500}
+.orb__stage{position:relative;flex:1;height:max(500px,calc(100svh - 290px));perspective:1600px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.orb__stage.is-drag{cursor:grabbing}
+.orb__namewrap{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);z-index:0;pointer-events:none}
+.orb__name{position:relative;text-align:center;font-size:clamp(84px,14vw,240px);color:#dedee4;margin:0;white-space:nowrap;pointer-events:none;z-index:0}
+.orb__name .ln{display:inline-block;overflow:hidden;padding:0 .08em .06em}
+.orb__name .ln+.ln{margin-top:0}
+.orb__floor{position:absolute;left:50%;top:var(--fy,74%);width:var(--fw,80%);aspect-ratio:3.4/1;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+.orb__floor i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(29,29,31,.10)}
+.orb__floor i:nth-child(2){inset:14%;border-style:dashed;border-color:rgba(29,29,31,.08)}
+.orb__floor i:nth-child(3){inset:38% 40%;border:0;background:radial-gradient(closest-side,rgba(0,0,0,.20),rgba(0,0,0,0));filter:blur(6px)}
+.orb__world{position:absolute;inset:0;transform-style:preserve-3d;z-index:1;transition:transform 900ms var(--ease)}
+.orb__me{position:absolute;left:50%;top:50%;height:var(--mh,64%);aspect-ratio:600/657;transform:translate(-50%,-46%) translateZ(0);transform-style:preserve-3d;pointer-events:none}
+.orb .orb__me .hero__me{position:absolute;inset:0;right:auto;bottom:auto;height:100%;width:100%;margin:0}
+.orb__cards{position:absolute;inset:0;transform-style:preserve-3d}
+.orb__card{position:absolute;left:50%;top:50%;width:var(--cw,250px);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 70px -20px rgba(0,0,0,.28);overflow:hidden;will-change:transform,opacity;backface-visibility:hidden;transition:box-shadow 400ms var(--ease)}
+.orb__card:hover{box-shadow:0 1px 0 rgba(0,0,0,.04),0 40px 90px -20px rgba(0,0,0,.38)}
+.orb__card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.orb__thumb{display:block;height:calc(var(--cw,250px)*.58);overflow:hidden;position:relative}
+.orb__thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.t--img{background:#eef2f8}
+.t--dk{background:#eef1f5;display:flex;align-items:flex-end;padding:18px}
+.t-bars{display:flex;align-items:flex-end;gap:7px;height:78%;width:100%}
+.t-bars i{flex:1;border-radius:7px 7px 3px 3px;background:#1d1d1f}
+.t-bars i:nth-child(2n){background:#c7cbd3}
+.t--hd{background:#f1f4f8;display:flex;align-items:center;padding:16px}
+.t-rows{display:grid;gap:7px;width:100%}
+.t-rows span{background:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.t--gb{background:#0b0b0c;display:flex;align-items:center;padding:16px}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+.t-grid span{border:1px solid #2c2c2e;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;color:#e5e5ea}
+.orb__meta{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.orb__tag{font-size:12px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.orb__meta b{font-family:var(--display);font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.orb__line{font-size:14px;line-height:20px;color:var(--muted)}
+.orb__go{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.orb__go svg{width:15px;height:15px;transition:transform 400ms var(--ease)}
+.orb__card:hover .orb__go svg{transform:translateX(4px)}
+.orb__bottom{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end;margin-top:8px}
+.orb__bottom .hero__headline{font-size:clamp(24px,2.6vw,38px);max-width:16ch}
+.orb__ctl{display:flex;gap:8px;justify-self:center}
+.orb__btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.8);backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--ink);transition:background-color 250ms var(--ease),transform 250ms var(--ease)}
+.orb__btn:hover{background:#fff;transform:translateY(-2px)}
+.orb__btn svg{width:18px;height:18px}
+.orb__btn .i-play{display:none}
+.orb__btn[aria-pressed="true"] .i-play{display:block}
+.orb__btn[aria-pressed="true"] .i-pause{display:none}
+.orb__cta{justify-self:end;margin-top:0}
+@media (min-width:761px){.orb__intro{display:none}.orb__cta{margin-right:150px}}
+.js .orb .orb__cards,.js .orb .orb__floor{opacity:0;transition:opacity 1200ms var(--ease) 600ms}
+.js .orb.is-in .orb__cards,.js .orb.is-in .orb__floor{opacity:1}
+.js .orb .orb__bottom,.js .orb .hero__top{opacity:0;transform:translateY(16px);transition:opacity 900ms var(--ease) 700ms,transform 900ms var(--ease) 700ms}
+.js .orb.is-in .orb__bottom,.js .orb.is-in .hero__top{opacity:1;transform:none}
+@media (max-width:1100px){.orb__bottom{grid-template-columns:1fr auto}.orb__bottom .hero__headline{grid-column:1/-1}}
+@media (max-width:760px){
+  .orb{padding-top:92px}
+  .orb__hint,.orb__ctl{display:none}
+  .orb__stage{perspective:none;cursor:auto;height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+  .orb__namewrap{position:relative;top:auto;transform:none}
+  .orb__name{font-size:clamp(56px,19vw,120px);color:var(--ink);line-height:.84}
+  .orb__name .ln{display:block}
+  .orb__namewrap{margin-top:12px}
+  .orb__floor{display:none}
+  .orb__world{position:relative;inset:auto;transform:none!important;width:100%}
+  .orb__me{position:relative;left:auto;top:auto;transform:none;height:auto;width:min(58vw,240px);margin:-18% auto 0}
+  .orb__cards{position:relative;inset:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 28px;margin-top:-6px;-webkit-overflow-scrolling:touch}
+  .orb__card{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;filter:none!important;flex:0 0 72vw;max-width:300px;scroll-snap-align:center}
+  .orb__bottom{grid-template-columns:1fr}
+  .orb__cta{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){.orb__world{transition:none}.me{animation:none}}
 </style>
 </head>
 <body>
@@ -474,25 +548,29 @@ ul{list-style:none}
 </nav>
 
 <main>
-  <section class="hero" id="top" aria-labelledby="heroName">
+  <section class="hero orb" id="top" aria-labelledby="heroName">
     <div class="wrap hero__top">
       <p class="hero__role"><b>Senior UI/UX Designer</b>Fintech, insurance and media products</p>
+      <p class="orb__hint" aria-hidden="true">Drag to spin · Hover to pause</p>
     </div>
-    <div class="wrap hero__stage">
-      <div class="hero__mark">
-        <p class="hero__hi">Hi, I’m</p>
-        <h1 class="hero__name" id="heroName"><span class="ln"><span>Kumar</span></span><span class="ln"><span>Ballari</span></span></h1>
-        <div class="hero__me" id="heroMe" aria-hidden="true"><div class="hero__visual" id="heroVisual"></div></div>
+    <div class="orb__stage" id="orb">
+      <div class="orb__namewrap"><h1 class="hero__name orb__name" id="heroName"><span class="ln"><span>Kumar</span></span><span class="ln"><span>Ballari</span></span></h1></div>
+      <div class="orb__floor" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="orb__world">
+        <div class="orb__me"><div class="hero__me" id="heroMe" aria-hidden="true"><div class="hero__visual" id="heroVisual"></div></div></div>
+        <nav class="orb__cards" aria-label="Featured case studies"><a class="orb__card" href="#tot" data-i="0"><span class="orb__thumb t--img" aria-hidden="true"><img src="tot-web.webp" alt="" loading="eager"></span><span class="orb__meta"><span class="orb__tag">Tourism</span><b>The Original Tour</b><span class="orb__line">Booking, live bus tracking and accessibility</span><span class="orb__go">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span></a><a class="orb__card" href="#uti" data-i="1"><span class="orb__thumb t--img" aria-hidden="true"><img src="uti-web.webp" alt="" loading="eager"></span><span class="orb__meta"><span class="orb__tag">Fintech</span><b>UTI Mutual Fund</b><span class="orb__line">Mutual fund investing, made simple</span><span class="orb__go">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span></a><a class="orb__card" href="#dekoder" data-i="2"><span class="orb__thumb t--dk" aria-hidden="true"><div class="t-bars"><i style="height:46%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:94%"></i><i style="height:38%"></i><i style="height:66%"></i></div></span><span class="orb__meta"><span class="orb__tag">Media</span><b>Dekoder</b><span class="orb__line">Election data, readable on a phone</span><span class="orb__go">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span></a><a class="orb__card" href="#hdfc" data-i="3"><span class="orb__thumb t--hd" aria-hidden="true"><div class="t-rows"><span>Sign in</span><span>Pay a premium</span><span>Claims</span></div></span><span class="orb__meta"><span class="orb__tag">Insurance</span><b>HDFC Life</b><span class="orb__line">Insurance tasks without getting stuck</span><span class="orb__go">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span></a><a class="orb__card" href="#gblack" data-i="4"><span class="orb__thumb t--gb" aria-hidden="true"><div class="t-grid"><span>Guest</span><span>Chauffeur</span><span>Partner</span><span>Admin</span></div></span><span class="orb__meta"><span class="orb__tag">Mobility</span><b>G Black</b><span class="orb__line">One luxury ride, four connected products</span><span class="orb__go">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span></a></nav>
       </div>
-      <div class="hero__bottom">
-        <p class="hero__headline">I design products people trust and love to use.</p>
-        <div>
-          <p class="hero__copy">I lead design for <b>UTI Mutual Fund’s</b> apps and web, and I’ve shipped products for <b>HDFC Life</b>, <b>Sony</b> and <b>The Indian Express</b>.</p>
-          <div class="hero__cta">
-            <a href="#work" class="pill pill--dark">See my work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-            <button type="button" class="pill" id="heroIntro">Meet me in 30 seconds</button>
-          </div>
-        </div>
+    </div>
+    <div class="wrap orb__bottom">
+      <p class="hero__headline">I design products people trust and love to use.</p>
+      <div class="orb__ctl" role="group" aria-label="Spin the projects">
+        <button type="button" class="orb__btn" id="orbPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <button type="button" class="orb__btn" id="orbPause" aria-pressed="false" aria-label="Pause the spinning"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button type="button" class="orb__btn" id="orbNext" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="hero__cta orb__cta">
+        <a href="#work" class="pill pill--dark">See all work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <button type="button" class="pill orb__intro" id="heroIntro">Meet me in 30 seconds</button>
       </div>
     </div>
   </section>
@@ -1180,6 +1258,62 @@ function init(){
 }
 }
 
+</script>
+
+<script>
+{
+const st=document.getElementById('orb');
+if(st){
+const world=st.querySelector('.orb__world'),cards=[...st.querySelectorAll('.orb__card')],N=cards.length,TAU=Math.PI*2;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=matchMedia('(min-width:761px)');
+const pauseBtn=document.getElementById('orbPause');
+let a=0,vel=0,target=null,hover=false,user=reduced,vis=true,drag=null,last=performance.now(),tx=0,ty=0,scrollP=0;
+const SPEED=reduced?0:0.00016;
+const norm=x=>((x%TAU)+TAU)%TAU;
+function frontAngle(i){return -i*TAU/N}
+function nearest(t){return a+((((t-a)%TAU)+TAU+Math.PI)%TAU-Math.PI)}
+function layout(){
+ if(!wide.matches){cards.forEach(c=>{c.style.transform='';c.style.opacity='';c.style.filter=''});world.style.transform='';return}
+ const W=st.clientWidth,H=st.clientHeight;
+ const R=Math.min(W*0.37,600),Rz=R*0.55,cw=Math.max(180,Math.min(220,W*0.145));
+ st.style.setProperty('--cw',cw+'px');st.style.setProperty('--fw',(R*2.35)+'px');st.style.setProperty('--fy',(50+12)+'%');
+ st.style.setProperty('--mh',Math.min(H*0.74,640)+'px');
+ cards.forEach((c,i)=>{const t=a+i*TAU/N,cs=Math.cos(t),sn=Math.sin(t);
+  const x=sn*R,z=cs*Rz,y=-H*0.01+cs*H*0.17;const f=(cs+1)/2;
+  c.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(sn*-10).toFixed(2)}deg)`;
+  c.style.opacity=(0.38+0.62*f).toFixed(3);
+  c.style.filter=f<0.4?`blur(${((0.4-f)*5).toFixed(2)}px) saturate(.8)`:'none';
+  c.style.pointerEvents=f<0.25?'none':'';});
+ world.style.transform=`rotateX(${(-4+ty*-5+scrollP*16).toFixed(2)}deg) rotateY(${(tx*7).toFixed(2)}deg)`;
+ st.style.opacity=(1-scrollP*0.6).toFixed(3);
+}
+function tick(now){const dt=Math.min(64,now-last);last=now;
+ if(vis&&wide.matches){
+  if(target!==null){const d=target-a;a+=d*Math.min(1,dt*0.008);if(Math.abs(d)<0.0005){a=target;target=null}}
+  else if(drag===null){if(Math.abs(vel)>0.00001){a+=vel*dt;vel*=Math.pow(0.94,dt/16)}else if(!hover&&!user)a+=SPEED*dt}
+  layout();}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function go(step){target=nearest(Math.round((target??a)/(TAU/N))*(TAU/N)+step*TAU/N);if(reduced){a=target;target=null;layout()}}
+document.getElementById('orbPrev').addEventListener('click',()=>go(1));
+document.getElementById('orbNext').addEventListener('click',()=>go(-1));
+const setPaused=p=>{user=p;pauseBtn.setAttribute('aria-pressed',p);pauseBtn.setAttribute('aria-label',p?'Play the spinning':'Pause the spinning')};
+setPaused(user);
+pauseBtn.addEventListener('click',()=>setPaused(!user));
+cards.forEach((c,i)=>{c.addEventListener('pointerenter',()=>hover=true);c.addEventListener('pointerleave',()=>hover=false);
+ c.addEventListener('focus',()=>{if(!wide.matches)return;target=nearest(frontAngle(i));if(reduced){a=target;target=null;layout()}});
+ c.addEventListener('click',e=>{if(st.dataset.dragged==='1'){e.preventDefault();st.dataset.dragged=''}})});
+st.addEventListener('pointerdown',e=>{if(!wide.matches||e.button!==0)return;drag={x:e.clientX,a:a,t:performance.now(),moved:0};vel=0;target=null});
+addEventListener('pointermove',e=>{
+ const r=st.getBoundingClientRect();if(!reduced){tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2)));ty=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height/2)))}
+ if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));
+ if(drag.moved>4){st.classList.add('is-drag');const na=drag.a+dx*0.0055,now=performance.now();vel=(na-a)/Math.max(1,now-drag.t);drag.t=now;a=na}},{passive:true});
+addEventListener('pointerup',()=>{if(!drag)return;if(drag.moved>4)st.dataset.dragged='1';drag=null;st.classList.remove('is-drag');if(reduced)vel=0});
+st.addEventListener('pointerleave',()=>{tx=ty=0});
+addEventListener('scroll',()=>{scrollP=Math.min(1,scrollY/innerHeight)},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(st);
+addEventListener('resize',layout);layout();
+}}
 </script>
 </body>
 </html>
