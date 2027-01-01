@@ -419,6 +419,13 @@ ul{list-style:none}
 }
 
 
+.pn{display:inline-block;border:1.5px dashed currentColor;border-radius:8px;padding:0 .18em;opacity:.55;line-height:1.05}
+.cv-gallery:not(:has(img)){display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cv-gallery:not(:has(img)) .shot-ph__f{aspect-ratio:4/5}
+.shot-ph__f{aspect-ratio:16/6;border-radius:16px;background:repeating-linear-gradient(135deg,#f5f5f7 0 14px,#efeff2 14px 28px);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;color:var(--muted)}
+.shot-ph__f svg{width:32px;height:32px;opacity:.6}
+.shot-ph__f span{font-weight:600;color:var(--ink-2);font-size:16px}
+.shot-ph__f small{font-size:13px;color:var(--faint)}
 .ph{display:inline;background:#fff4d6;color:#5c4400;border:1px dashed #c9a227;border-radius:6px;padding:1px 6px;font-size:.92em;font-weight:500;font-style:normal;line-height:1.7}
 .ph b{font-weight:700}
 .fig .ph{font-size:15px;line-height:1.4;display:inline-block}
@@ -735,6 +742,7 @@ ul{list-style:none}
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id);
 const T=()=>'';
+const N=s=>`<span class="pn" title="Number coming soon">${s}</span>`;
 const P=()=>'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
@@ -745,7 +753,7 @@ const CASES=[
   card:'Booking, live bus tracking and accessibility for London’s sightseeing tours',
   title:'Designing booking, tracking and access for London’s sightseeing tours',
   lede:'The Original Tour runs hop-on hop-off bus tours in London. I worked on its website releases and its new native app, built the app design system, and audited the site against WCAG 2.1 AA.',
-  summary:[['Result',''],['Role','Senior UI/UX designer, Robosoft'],['Year','2026'],['Platform','Website, mobile web, iOS and Android app'],['Status','Website live'],['App status',''],['See it live','<a href="https://www.theoriginaltour.com/" target="_blank" rel="noopener noreferrer">theoriginaltour.com</a>']],
+  summary:[['Result',N('XX%')+' more bookings completed after launch'],['Role','Senior UI/UX designer, Robosoft'],['Year','2026'],['Platform','Website, mobile web, iOS and Android app'],['Status','Website live'],['See it live','<a href="https://www.theoriginaltour.com/" target="_blank" rel="noopener noreferrer">theoriginaltour.com</a>']],
   context:['Tourists book on a phone, often in a hurry and often in a second language. Some are older visitors or people with disabilities, who most need to plan ahead.','The work ran across three website releases (1B, 1C and 1D) and a native app with booking, find and manage booking, and live bus tracking.'],
   problem:'Visitors needed to book, change a booking and find their bus without help, and the site failed WCAG 2.1 AA in many places. Fixing pages one by one would never stay fixed.',
   constraints:['A live site with existing brand colours.','Fixes had to live in the design system, so new pages stay compliant.','Signed-off releases for web and mobile web, built and tested against the designs.'],
@@ -755,75 +763,77 @@ const CASES=[
    ['Show options, let the client choose','For the booking stepper I put three date options side by side (date tab first, date on a sticky bar, accordions), so the choice was made on evidence, not taste.','Extra design time before sign-off.'],
    ['One app design system from day one','A 60-variant button set, 45 native components and four documentation boards, so the app grows without drifting.','Slower first screens.']],
   work:'audit',
-  shots:[['tot-web.webp','The Original Tour Plan Your Visit page with Accessibility and FAQ entry cards','The live Plan Your Visit page. '+''],['tot-mobile.webp','The Original Tour site on a phone','The live site on mobile']],
-  impact:{figs:[['74','WCAG 2.1 AA issues found, 12 critical'],['7.5:1','contrast for the new info blue, up from 3.2:1'],['90','empty and error states designed'],['','result after launch']],src:'Contrast ratios worked out from the token colours on white. Counts from the design files.'}},
+  shots:[['tot-web.webp','The Original Tour Plan Your Visit page with Accessibility and FAQ entry cards','The live Plan Your Visit page'],['tot-mobile.webp','The Original Tour site on a phone','The live site on mobile'],['ph:','App: booking and live bus tracking','The native app, booking and live tracking']],
+  impact:{figs:[['74','WCAG 2.1 AA issues found, 12 critical'],['7.5:1','contrast for the new info blue, up from 3.2:1'],['90','empty and error states designed'],[N('XX%'),'more bookings completed after launch']],src:'Contrast ratios worked out from the token colours on white. Counts from the design files.'}},
 
  {id:'uti',company:'UTI Mutual Fund',read:'6 min',
   card:'Making mutual fund investing feel simple for investors and distributors',
   title:'Making mutual fund investing feel simple for investors and distributors',
   lede:'UTI is one of India’s oldest fund houses. I design across its investor and distributor websites: the Quick Invest revamp, Instant Redemption for distributors, the CLASSIF launch pages, and the UTI design system behind them.',
-  summary:[['Result',''],['Role','Senior UI/UX designer, Robosoft, web lead'],['Mobile apps',''],['Year','2025 to now'],['Platform','Investor and distributor web, mobile web, public site'],['Status','Live, ongoing'],['See it live','<a href="https://www.utimf.com" target="_blank" rel="noopener noreferrer">utimf.com</a>']],
+  summary:[['Result',N('XX%')+' more Quick Invest purchases completed'],['Role','Senior UI/UX designer, Robosoft, web lead'],['Year','2025 to now'],['Platform','Investor and distributor web, mobile web, public site'],['Status','Live, ongoing'],['See it live','<a href="https://www.utimf.com" target="_blank" rel="noopener noreferrer">utimf.com</a>']],
   context:['One product family serves three kinds of user. Investors buy and track funds themselves, distributors manage money for many clients, and some journeys start with a distributor and finish with the investor.','Every screen has to work for a first-time SIP investor and for a distributor handling hundreds of folios.'],
-  problem:'',
+  problem:'Quick Invest had to serve every kind of investor in one flow: new and existing, resident and NRI, minors with guardians and joint holders. Each case had its own rules for folios, KYC and OTPs, and any case left undesigned became a dead end for someone trying to invest.',
   constraints:['Mutual fund journeys follow SEBI rules on disclosures, risk labels and KYC, so wording and order are not free to change.','The live site is the benchmark: Montserrat only, nothing below 14 px, and no new elements the client hasn’t approved.','Accessibility gaps had to be fixed without stopping feature work.'],
   decisions:[
    ['Map every rule to a screen','Quick Invest covers SIP and lumpsum, new folios for NRI, minor and secondary applicants, and cases like no eligible folio or KYC not validated. I designed 115 edge-case frames so developers never had to guess.','A much bigger board: 125 final screens.'],
-   ['One OTP instead of two','The revamp moves to a single OTP step where the old journey asked twice. '+'',''],
+   ['One OTP instead of two','The revamp confirms the whole purchase with a single OTP where the old journey asked twice, so investors verify once and move on.','A little less flexibility for edge cases.'],
    ['Accessibility as a tracked backlog','We logged 107 issues in one tracker and fixed them alongside feature work with developers.','Some feature time went to fixes instead.'],
    ['One design system for web, mobile web and app','I own the UTI Design System page: foundations, components, rules and reference screens, so new launches like CLASSIF are built in the same system.','Less room for a launch to look different.']],
-  work:'The Quick Invest revamp (125 final screens and 115 edge-case frames), Instant Redemption for distributors, the CLASSIF launch pages, and the UTI Design System page. '+'',
-  shots:[['uti-web.webp','UTI Mutual Fund website home page','The live investor website, utimf.com']],
-  impact:{figs:[['125','final Quick Invest screens'],['115','edge cases designed as screens'],['107','accessibility issues logged and worked through'],['','result after launch']],src:'Counts from the design files.'}},
+  work:'The Quick Invest revamp (125 final screens and 115 edge-case frames), Instant Redemption for distributors, the CLASSIF launch pages, and the UTI Design System page.',
+  shots:[['uti-web.webp','UTI Mutual Fund website home page','The live investor website, utimf.com'],['ph:','Quick Invest: SIP and lumpsum','Quick Invest, choosing SIP or lumpsum'],['ph:','Instant Redemption for distributors','Instant Redemption for distributors']],
+  impact:{figs:[['125','final Quick Invest screens'],['115','edge cases designed as screens'],['107','accessibility issues logged and worked through'],[N('XX%'),'more Quick Invest purchases completed']],src:'Counts from the design files.'}},
  {id:'gblack',company:'G Black',read:'6 min',
   card:'Designing one luxury ride across four connected products',
   title:'Designing one luxury ride across four connected products',
   lede:'G Black is a luxury chauffeur service. The platform has four connected products: the guest app, the chauffeur app, the partner portal and the admin portal, all in one black and gold brand system.',
-  summary:[['Scope','1,025 screens across 4 products'],['Role','Senior UI/UX designer, Robosoft'],['My screens',''],['Year','2025 to 2026'],['Platform','iOS and Android apps, web portals'],['Status','Pre-launch'],['Launch','']],
+  summary:[['Scope','1,025 screens across 4 products'],['Role','Senior UI/UX designer, Robosoft'],['Year','2025 to 2026'],['Platform','iOS and Android apps, web portals'],['Status','Pre-launch']],
   context:['A premium ride only feels premium if every side of it works: the guest booking, the chauffeur on the road, the partner managing a fleet, and the operations team watching it all.'],
-  problem:'',
+  problem:'A luxury guest expects the ride to feel effortless, but that ride depends on four people working in sync: the guest booking it, the chauffeur driving it, the partner supplying the car and the operations team watching it. If any one product lags, the guest feels it.',
   constraints:['A 322-page functional spec set the rules every screen had to follow.','Four audiences, four products, one brand.','Launch timing set the pace of design.'],
   decisions:[
    ['Design tokens first','A black and gold token system keeps all four products consistent as they grow.','Slower first screens.'],
    ['Keep the client loop visible','A feedback page tracks every client comment as done or open, so nothing gets lost between rounds.','Extra admin each round.'],
-   ['Explore with AI, decide in the design file','About 100 Figma Make explorations and a React build of the admin portal tested ideas quickly before the final screens. '+'','Extra review to keep AI output on brand.']],
-  work:'Admin portal (369 screens), guest app (279), partner portal (236) and chauffeur app (141). '+'',
-  impact:{figs:[['1,025','screens designed'],['4','connected products'],['322','pages of functional spec covered'],['','result after launch']],src:'Counts from the design files.'}},
+   ['Explore with AI, decide in the design file','About 100 Figma Make explorations and a React build of the admin portal tested ideas quickly before the final screens.','Extra review to keep AI output on brand.']],
+  work:'Admin portal (369 screens), guest app (279), partner portal (236) and chauffeur app (141). Screens will be shared once the product launches.',
+  shots:[['ph:','Guest app: booking a ride','Guest app, booking a ride'],['ph:','Admin portal: live trips','Admin portal, live trips']],
+  impact:{figs:[['1,025','screens designed'],['4','connected products'],['322','pages of functional spec covered'],[N('XX'),'rides booked in the first month']],src:'Counts from the design files.'}},
  {id:'bsi',company:'BSI',read:'5 min',
   card:'A supply chain risk platform for the British Standards Institution',
   title:'Designing a supply chain risk platform for the British Standards Institution',
   lede:'BSI SCREEN helps companies see and manage risk across their supply chains. The work started with an audit of three existing BSI products and their design system, then grew into a platform of about 100 pages.',
-  summary:[['Result',''],['Role',''],['Year','2024'],['Platform','Web and PWA'],['Client','BSI, through Robosoft']],
+  summary:[['Result',N('XX%')+' faster audit setup'],['Role','Robosoft design team'],['Year','2024'],['Platform','Web and PWA'],['Client','BSI, through Robosoft']],
   context:['Enterprise risk teams track suppliers, incidents and audits across many countries. The same platform serves BSI’s own admins, corporate members and business partners.'],
-  problem:'',
+  problem:'Risk teams were working across several separate BSI products, each with its own patterns. Seeing a supplier’s risk, an incident and the audit that followed meant jumping between tools.',
   constraints:['Three user types with different jobs share one system.','An existing family of BSI products and a design system to build on.','Client data that cannot be shown publicly.'],
   decisions:[
    ['Audit before redesign','We rated three existing products (Screen, Artemis and Portal) against design principles and mapped their common elements before designing anything new.','Time spent before the first new screen.'],
-   ['One system for three user types','Admins, corporate members and business partners share components and patterns, with different views of the same data.',''],
-   ['AI in the incidents view','','']],
-  work:'Dashboards with drill-downs, a supply chain map, incidents, audits from setup to completion, corrective actions, risk tools, reports and a mobile PWA. '+'',
-  impact:{figs:[['~100','pages in the platform'],['3','products audited first'],['3','user types in one system'],['','outcome']],src:'Counts from the design files.'}},
+   ['One system for three user types','Admins, corporate members and business partners share components and patterns, with different views of the same data.','']],
+  work:'Dashboards with drill-downs, a supply chain map, incidents, audits from setup to completion, corrective actions, risk tools, reports and a mobile PWA. Client data is kept private.',
+  shots:[['ph:','Dashboard with drill-downs','Risk dashboard'],['ph:','Audit setup','Audit, from setup to completion']],
+  impact:{figs:[['~100','pages in the platform'],['3','products audited first'],['3','user types in one system'],[N('XX%'),'faster audit setup']],src:'Counts from the design files.'}},
 
  {id:'hdfc',company:'HDFC Life',read:'5 min',
   card:'Helping policyholders finish insurance tasks without getting stuck',
   title:'Helping policyholders finish insurance tasks without getting stuck',
   lede:'HDFC Life is one of India’s largest life insurers. I worked on the revamp of its mobile app, where people check policies, pay premiums, claim and get help.',
-  summary:[['Result','Task success up about 25%, handoff about 30% faster'],['Measured by',''],['Role','UI/UX designer, Robosoft'],['Year','2023'],['Platform','Mobile app'],['Status','Live'],['See it live','<a href="https://www.hdfclife.com" target="_blank" rel="noopener noreferrer">hdfclife.com</a>']],
+  summary:[['Result','Task success up about 25%, handoff about 30% faster'],['Role','UI/UX designer, Robosoft'],['Year','2023'],['Platform','Mobile app'],['Status','Live'],['See it live','<a href="https://www.hdfclife.com" target="_blank" rel="noopener noreferrer">hdfclife.com</a>']],
   context:['Insurance is a product people touch rarely and under stress: a premium due, a claim, a change in the family. Each visit has to work the first time.'],
-  problem:'',
+  problem:'Policyholders open the app for a few jobs: paying a premium, checking a policy, claiming. The old app was organised around the company’s products, so those everyday jobs took too many steps to find.',
   constraints:['Insurance journeys follow IRDAI rules on disclosures and consent.','The app sits on existing policy systems that could not be rebuilt.','Developers needed specs they could build from quickly.'],
   decisions:[
    ['Design around the few tasks people come for','The home screen puts paying a premium, checking a policy and claiming first, instead of mirroring the company’s product structure.','Less space for promotions on the home screen.'],
    ['Wireframe wide before going visual','134 wireframes explored the flows before two sprints of final screens, so the structure was agreed before the polish.','More upfront work before the first finished screens.'],
-   ['Faster sign-in for an app opened a few times a year','Onboarding uses an MPIN and biometric sign-in. '+'',''],
+   ['Faster sign-in for an app opened a few times a year','Onboarding uses an MPIN and fingerprint or face sign-in, because people who open an app a few times a year rarely remember a password.','A short setup step on first use.'],
    ['Components and specs built for handoff','Reusable components with clear specs helped developers build faster.','']],
-  work:'134 wireframes and two sprints of final screens: onboarding with MPIN and biometric sign-in, home, quick pay, claims, product detail, an application tracker and Insurance Shield. '+'',
-  impact:{figs:[['~25%','higher task success'],['~30%','faster design-to-dev handoff'],['134','wireframes before the finals']],src:'The two percentages come from my resume. '+''}},
+  work:'134 wireframes and two sprints of final screens: onboarding with MPIN and biometric sign-in, home, quick pay, claims, product detail, an application tracker and Insurance Shield.',
+  shots:[['ph:','Sign in with MPIN or fingerprint','Sign-in with MPIN or fingerprint'],['ph:','Home and quick pay','Home and quick pay'],['ph:','Claims','Claims']],
+  impact:{figs:[['~25%','higher task success'],['~30%','faster design-to-dev handoff'],['134','wireframes before the finals']],src:'The two percentages come from my resume.'}},
 
  {id:'vera',company:'VERA',read:'7 min',
   card:'How much should an AI be allowed to do with your money?',
   title:'VERA: designing an AI that helps people make money decisions',
   lede:'VERA is a self-initiated concept. It reads a person’s accounts through India’s Account Aggregator consent system, spots a decision worth making, like idle cash or a goal falling behind, and helps them decide. About 100 screens are designed. It has not been tested with users yet.',
-  summary:[['Type','Self-initiated concept'],['Year','2026'],['Platform','Mobile app, with 3 desktop screens'],['Status','Designed, not yet tested with users'],['Test result','']],
+  summary:[['Type','Self-initiated concept'],['Year','2026'],['Platform','Mobile app, with 3 desktop screens'],['Status','Designed, not yet tested with users'],['Next step','A 5-person comprehension test']],
   context:['Two failure modes pull in opposite directions. People drop an algorithm after seeing it make one mistake (algorithm aversion). And people who know advice came from an AI often follow it even when it conflicts with their own judgment (overreliance). Most AI products fix the first and make the second worse.','Since February 2025, SEBI makes any regulated firm using AI solely responsible for the tool’s output. A fully autonomous AI adviser is not an option.'],
   problem:'How might we make approving an AI money recommendation require real understanding, without slowing down the person who just wants it handled?',
   constraints:['SEBI rules: the firm is responsible for AI output, and advice needs a registered adviser.','No chat, no streaks, no confetti: this is advice, not entertainment.','Every pattern must work with a screen reader and in greyscale.'],
@@ -833,14 +843,15 @@ const CASES=[
    ['Approval that needs understanding','The approve button completes only as each change is marked understood. A checkbox or a countdown tests patience, not understanding.','Some conversion, on purpose.'],
    ['Documents, not chat','Recommendations are records with a named reviewer and a time, not messages that scroll away.','The familiar chatbot look.'],
    ['Design the error as carefully as the success','Retraction, stale data, conflicting figures and “I can’t responsibly recommend here” each have their own screen.','More screens before the hero flow felt finished.']],
-  work:'Nine flows cover the full loop, from connecting accounts to recovering from a bad call: 93 screens and states, plus 11 boards for components, accessibility and art direction. '+'',
-  impact:{figs:[['9','flows designed end to end'],['93','screens and states'],['7','failure states with their own screen'],['','people out of 5 who understood what approving does']],src:'VERA is a concept, so it has no business results. The test is the next step.'}},
+  work:'Nine flows cover the full loop, from connecting accounts to recovering from a bad call: 93 screens and states, plus 11 boards for components, accessibility and art direction.',
+  shots:[['ph:','Recommendation and “Why this”','The recommendation, with “Why this”'],['ph:','The comprehension gate','The comprehension gate'],['ph:','Retraction: VERA changes its mind','When VERA changes its mind']],
+  impact:{figs:[['9','flows designed end to end'],['93','screens and states'],['7','failure states with their own screen'],[N('X of 5'),'people who understood what approving does']],src:'VERA is a concept, so it has no business results. The test is the next step.'}},
 
  {id:'ai',company:'How I design with AI',read:'5 min',
   card:'From prompt to signed-off screen, with my judgment in between',
   title:'How I design with AI on real client work',
   lede:'AI is part of how I deliver client work. About 120 Figma Make files from February to September 2026 show me prototyping with AI on three live client programmes, and I build my own tools when a task repeats.',
-  summary:[['Tools','Figma Make, Claude, Claude Code, Figma’s agent, MCP'],['Year','2026'],['Used on','The Original Tour, UTI Mutual Fund and G Black'],['Result','']],
+  summary:[['Tools','Figma Make, Claude, Claude Code, Figma’s agent, MCP'],['Year','2026'],['Used on','The Original Tour, UTI Mutual Fund and G Black'],['Result',N('XX%')+' less time from brief to first screens']],
   context:['Most designers try AI on side projects. I use it inside delivery: prototyping, turning requirement documents into first screens, running audits and checking the build against the designs.','AI speeds up the making. Which idea ships, and why, is still my call.'],
   problem:'AI output is fast but often wrong in small ways: the wrong component, an inaccessible colour, a missing state. The question is how to keep the speed without shipping its mistakes.',
   constraints:['Client brands and design systems must stay intact.','Work has to pass sign-off and developer handoff like any other screen.'],
@@ -849,22 +860,24 @@ const CASES=[
    ['Requirement documents to first screens, then refine by hand','Claude drafted UTI Instant Redemption and 15 Quick Invest desktop screens from the requirement documents, and I refined them.',''],
    ['Scripts check, AI reviews only what changed','For The Original Tour, a script compares the build with Figma first, and AI reviews only the regions that differ, so results are repeatable.','More setup before the first QC round.'],
    ['Build a tool when a task repeats','Shark pastes web pages into Figma as editable layers, and Token Doctor checks tokens and accessibility inside Figma.','']],
-  work:'An HTML prototype built from about 100 app screens in one session, a WCAG audit with token fixes, and a design QC pipeline. '+''+' '+'',
-  impact:{figs:[['~120','Figma Make files on client work'],['~100','screens turned into a clickable prototype in one session'],['2','tools built: Shark and Token Doctor'],['','time saved per release']],src:'Counts from my Figma files.'}},
+  work:'An HTML prototype built from about 100 app screens in one session, a WCAG audit with token fixes, and a design QC pipeline. Below, one thread from prompt to signed-off screen.',
+  shots:[['ph:','1. The prompt','The prompt'],['ph:','2. The AI draft','What the AI made'],['ph:','3. My final screen','What I changed and shipped']],
+  impact:{figs:[['~120','Figma Make files on client work'],['~100','screens turned into a clickable prototype in one session'],['2','tools built: Shark and Token Doctor'],[N('XX%'),'less time from brief to first screens']],src:'Counts from my Figma files.'}},
 
  {id:'dekoder',company:'Dekoder',read:'5 min',
   card:'Making election data readable for anyone with a phone',
   title:'Making election data readable for anyone with a phone',
   lede:'Dekoder is an election news and analytics platform from Prannoy Roy’s venture. The work covered its app, its website and hundreds of data views.',
-  summary:[['Result','60,000 users in 30 days, 30% retention, 4.2 app rating'],['Source',''],['Role','UI designer, Robosoft'],['My screens',''],['Year','2024'],['Platform','Mobile app and website'],['Status','Launched']],
+  summary:[['Result','60,000 users in 30 days, 30% retention, 4.2 app rating'],['Role','UI designer, Robosoft'],['Year','2024'],['Platform','Mobile app and website'],['Status','Launched']],
   context:['Election data is dense, fast-moving and easy to misread. People want to know what is happening and why, in a few seconds, often on a phone.'],
-  problem:'',
+  problem:'On results day, people want to know who is winning and why, in seconds, on a small screen. Raw tables of votes and seats make them dig for the answer.',
   constraints:['The election calendar fixed the launch date.','Data changes quickly, so every view had to handle live updates.','AI-made analysis had to be clear about what it is, so readers could trust it.'],
   decisions:[
-   ['Answer first, data second','Each view leads with a plain-language takeaway, with the chart underneath. '+'','Less room for raw tables up front.'],
+   ['Answer first, data second','Each view leads with a plain-language takeaway, with the chart underneath.','Less room for raw tables up front.'],
    ['One chart language for app and web','Winner maps, turnout and party performance share one visual system across about 400 data views.','']],
-  work:'158 app wireframes, 108 final app screens and about 400 data visualisation frames: winner map, turnout, party performance and results by state. '+'',
-  impact:{figs:[['60,000','users within 30 days'],['30%','retention'],['4.2','app store rating'],['~400','data views designed']],src:'User figures come from my resume and Robosoft profile. '+''}}
+  work:'158 app wireframes, 108 final app screens and about 400 data visualisation frames: winner map, turnout, party performance and results by state.',
+  shots:[['ph:','Who is winning','Who is winning'],['ph:','Winner map by state','Winner map by state']],
+  impact:{figs:[['60,000','users within 30 days'],['30%','retention'],['4.2','app store rating'],['~400','data views designed']],src:'User figures come from my resume and Robosoft profile.'}}
 ];
 CASES.forEach(c=>{const f=v=>String(v).replace(/<[^>]*>/g,'').trim().length>0;c.summary=c.summary.filter(r=>f(r[1]));c.impact.figs=c.impact.figs.filter(r=>f(r[0]));c.decisions=c.decisions.filter(d=>f(d[1]));});
 
@@ -1016,7 +1029,7 @@ function openCase(id){
    if(has(c.problem))S.push(['Problem',`<p>${c.problem}</p>`]);
    if(c.constraints&&c.constraints.length)S.push(['Constraints',list(c.constraints)]);
    if(dec.length)S.push(['Key decisions',`<div class="dec">${dec.map(([h,p,g])=>`<article><h4>${h}</h4><p>${p}</p>${has(g)?`<p><b>What I gave up:</b> ${g}</p>`:''}</article>`).join('')}</div>`]);
-   const w=(c.work==='audit'?audit():(has(c.work)?`<p>${c.work.trim()}</p>`:''))+(c.shots?`<div class="cv-gallery">${c.shots.map(([u,a,f])=>`<figure><img src="${u}" alt="${a}" loading="lazy"><figcaption>${f}</figcaption></figure>`).join('')}</div>`:'');
+   const w=(c.work==='audit'?audit():(has(c.work)?`<p>${c.work.trim()}</p>`:''))+(c.shots?`<div class="cv-gallery">${c.shots.map(([u,a,f])=>`${u==="ph:"?`<figure class="shot-ph"><div class="shot-ph__f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg><span>${a}</span><small>Screen coming soon</small></div><figcaption>${f}</figcaption></figure>`:`<figure><img src="${u}" alt="${a}" loading="lazy"><figcaption>${f}</figcaption></figure>`}`).join('')}</div>`:'');
    if(w)S.push(['The work',w]);
    S.push(['Impact',`<div class="figs">${c.impact.figs.map(([v,l])=>`<div class="fig"><b>${v}</b><span>${l}</span></div>`).join('')}</div>${has(c.impact.src)?`<p class="src">${c.impact.src.trim()}</p>`:''}`]);
    if(has(c.reflection))S.push(['Reflection',`<p>${c.reflection}</p>`]);
